@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111713" />
+  <meta
+    name="description"
+    content="Shelf Control — Inventory management for Morina's Coffee & Pizza Bar."
+  />
+  <title>Shelf Control | Morina's</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/supabase.js" defer></script>
+  <script src="js/inventory.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/transactions.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- Mobile sidebar backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"
+              stroke="currentColor" stroke-width="1.7"
+              stroke-linejoin="round"/>
+            <path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21"
+              stroke="currentColor" stroke-width="1.7"
+              stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="brand-copy">
+          <span class="brand-name">shelf control</span>
+          <span class="brand-caption">INVENTORY MANAGEMENT</span>
+        </div>
+
+        <button class="icon-button sidebar-close" id="sidebarClose"
+          aria-label="Close navigation">
+          <span>×</span>
+        </button>
+      </div>
+
+      <div class="sidebar-location">
+        <span class="location-dot"></span>
+        <span>Morina's Coffee & Pizza Bar</span>
+      </div>
+
+      <nav class="navigation">
+        <div class="nav-section-label">WORKSPACE</div>
+
+        <button class="nav-link active" data-page="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-link" data-page="inventory">
+          <span class="nav-icon" data-icon="inventory"></span>
+          <span>Inventory</span>
+        </button>
+
+        <button class="nav-link" data-page="transactions">
+          <span class="nav-icon" data-icon="transactions"></span>
+          <span>Stock Transactions</span>
+        </button>
+
+        <button class="nav-link" data-page="requests">
+          <span class="nav-icon" data-icon="requests"></span>
+          <span>Purchase Requests</span>
+          <span class="nav-count">3</span>
+        </button>
+
+        <div class="nav-section-label nav-section-spaced">OPERATIONS</div>
+
+        <button class="nav-link" data-page="counts">
+          <span class="nav-icon" data-icon="counts"></span>
+          <span>Weekly Stock Counts</span>
+        </button>
+
+        <button class="nav-link" data-page="reports">
+          <span class="nav-icon" data-icon="reports"></span>
+          <span>Reports</span>
+        </button>
+
+        <div class="nav-section-label nav-section-spaced">MANAGEMENT</div>
+
+        <button class="nav-link" data-page="staff">
+          <span class="nav-icon" data-icon="staff"></span>
+          <span>Staff</span>
+        </button>
+
+        <button class="nav-link" data-page="settings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-status">
+          <span class="status-indicator"></span>
+          <div>
+            <strong>System ready</strong>
+            <span>Demo interface</span>
+          </div>
+        </div>
+
+        <div class="profile">
+          <div class="avatar">M</div>
+          <div class="profile-info">
+            <strong>Management</strong>
+            <span>Administrator</span>
+          </div>
+          <button class="icon-button profile-menu" aria-label="Profile menu">
+            ⋯
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <main class="main-area">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="menuToggle"
+            aria-label="Open navigation">
+            <span>☰</span>
+          </button>
+
+          <div class="breadcrumb">
+            <span>Workspace</span>
+            <span class="breadcrumb-divider">/</span>
+            <strong id="breadcrumbCurrent">Dashboard</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-date" id="currentDate"></div>
+
+          <div class="topbar-divider"></div>
+
+          <button class="icon-button notification-button"
+            id="notificationButton" aria-label="Notifications">
+            <span data-icon="bell"></span>
+            <span class="notification-dot"></span>
+          </button>
+
+          <div class="topbar-avatar">M</div>
+        </div>
+      </header>
+
+      <div class="page-container" id="pageContainer">
+        <!-- JavaScript renders the selected page here -->
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 Shelf Control</span>
+        <span>Built for Morina's Coffee & Pizza Bar</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
